@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Goodness Gracious!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            color: #888888;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 14px;
+        }
+
+        /* LOGIN CONTAINER */
+        .login-container {
+            background: #1a1a1a;
+            border-radius: 20px;
+            border: 1px solid #2a2a2a;
+            margin-bottom: 40px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            padding: 20px;
+            border-bottom: 2px solid #2e7d32;
+            text-align: center;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .login-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #2e7d32;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: white;
+        }
+
+        .login-logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .login-logo-text span {
+            color: #4caf50;
+        }
+
+        .login-tagline {
+            color: #888888;
+            font-size: 12px;
+        }
+
+        .login-box {
+            background: #0a0a0a;
+            padding: 30px;
+        }
+
+        .login-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 24px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* TECH STACK OVERVIEW */
+        .tech-stack-overview {
+            background: #1a1a1a;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            margin-bottom: 40px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tech-stack-header {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            padding: 14px 16px;
+            border-bottom: 2px solid #2e7d32;
+            text-align: center;
+        }
+
+        .tech-stack-header h2 {
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .tech-stack-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: #2a2a2a;
+        }
+
+        .tech-category {
+            background: #111111;
+            padding: 12px 14px;
+        }
+
+        .tech-category h3 {
+            color: #4caf50;
+            font-size: 12px;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tech-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-list li {
+            color: #cccccc;
+            font-size: 10px;
+            padding: 3px 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #0a0a0a;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .tech-list li:before {
+            content: "▸";
+            color: #4caf50;
+            font-size: 7px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #1a2a1a;
+            color: #4caf50;
+            font-size: 7px;
+            padding: 1px 5px;
+            border-radius: 10px;
+            margin-left: 3px;
+            border: 1px solid #2e7d32;
+        }
+
+        /* MODULES GRID */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        .module-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #2a2a2a;
+            width: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+            border-color: #3a3a3a;
+        }
+
+        .module-header {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            color: white;
+            padding: 14px 20px;
+            border-bottom: 2px solid #2e7d32;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .module-header h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .module-header .member {
+            font-size: 11px;
+            opacity: 0.6;
+            color: #aaaaaa;
+        }
+
+        .wireframe {
+            padding: 20px;
+            background: #111111;
+        }
+
+        /* TOP NAVIGATION BAR */
+        .top-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            color: white;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+        }
+
+        .brand-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .brand-name span {
+            color: #4caf50;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #aaaaaa;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: transparent;
+        }
+
+        .nav-item svg {
+            opacity: 0.7;
+        }
+
+        .nav-item:hover {
+            background: rgba(46, 125, 50, 0.15);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+        }
+
+        .nav-user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .user-role {
+            font-size: 10px;
+            color: #4caf50;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaaaaa;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 107, 107, 0.15);
+            color: #ff6b6b;
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        /* CONTENT AREA - FULL WIDTH */
+        .wf-content {
+            width: 100%;
+        }
+
+        .wf-cards {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .wf-card {
+            background: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 14px;
+            flex: 1;
+            min-width: 110px;
+            text-align: center;
+            font-size: 12px;
+            color: #cccccc;
+            transition: all 0.2s;
+        }
+
+        .wf-card:hover {
+            border-color: #2e7d32;
+        }
+
+        .wf-card .number {
+            font-size: 26px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        /* TABLE FULL WIDTH STYLES */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            background: #0a0a0a;
+        }
+
+        .wf-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 600px;
+        }
+
+        .wf-table th, .wf-table td {
+            padding: 12px 16px;
+            text-align: left;
+            background: #0a0a0a;
+            color: #cccccc;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .wf-table th {
+            background: #1a1a1a;
+            color: #4caf50;
+            font-weight: 600;
+            border-bottom: 1px solid #2e7d32;
+        }
+
+        .wf-table tr:hover td {
+            background: #1a1a1a;
+        }
+
+        .wf-table td:last-child, .wf-table th:last-child {
+            border-right: none;
+        }
+
+        .wf-button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 8px 4px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .wf-button:hover {
+            background: #1b5e20;
+            transform: scale(1.02);
+        }
+
+        .wf-button-secondary {
+            background: #2a2a2a;
+            color: #cccccc;
+        }
+
+        .wf-button-secondary:hover {
+            background: #3a3a3a;
+            color: white;
+        }
+
+        .wf-modal {
+            background: #1a1a1a;
+            border: 1px solid #2e7d32;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .wf-input {
+            border: 1px solid #2a2a2a;
+            background: #0a0a0a;
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            width: 100%;
+            margin: 4px 0;
+            font-size: 12px;
+        }
+
+        .wf-input:focus {
+            outline: none;
+            border-color: #4caf50;
+        }
+
+        .wf-input::placeholder {
+            color: #555555;
+        }
+
+        .wf-label {
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+            display: block;
+            color: #aaaaaa;
+        }
+
+        .currency {
+            font-weight: 600;
+            color: #4caf50;
+        }
+        
+        select.wf-input {
+            cursor: pointer;
+        }
+        
+        button {
+            cursor: pointer;
+        }
+        
+        .warning-box {
+            background: #1a1a1a;
+            border-left: 4px solid #f59e0b;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            font-size: 11px;
+            color: #f59e0b;
+            border-radius: 8px;
+        }
+        
+        .total-box {
+            background: #0a0a0a;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-top: 16px;
+            border: 1px solid #2a2a2a;
+            color: #ffffff;
+            font-size: 12px;
+        }
+        
+        .chart-container {
+            background: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .chart-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #4caf50;
+        }
+        
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 40px;
+            padding: 16px 10px;
+            background: #0a0a0a;
+            border-radius: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .bar {
+            background: #2e7d32;
+            border-radius: 4px 4px 0 0;
+            transition: all 0.2s;
+            width: 60px;
+        }
+        
+        .bar:hover {
+            background: #4caf50;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-bar select, .filter-bar input {
+            width: auto;
+            min-width: 120px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-menu {
+                justify-content: center;
+            }
+            .nav-user-section {
+                justify-content: center;
+            }
+            .chart-bars {
+                gap: 20px;
+            }
+            .bar {
+                width: 40px;
+            }
+            .top-nav {
+                border-radius: 20px;
+            }
+            .wf-table th, .wf-table td {
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            .wf-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>[DRAFT NGANI] Web-Based Payroll Management System</h1>
+        <div class="subtitle">Goodness Gracious</div>
+
+        <!-- TECH STACK OVERVIEW -->
+        <div class="tech-stack-overview">
+            <div class="tech-stack-header">
+                <h2>Technology Stack Overview</h2>
+            </div>
+            <div class="tech-stack-grid">
+                <div class="tech-category">
+                    <h3>Frontend</h3>
+                    <ul class="tech-list">
+                        <li>HTML5 <span class="tech-badge">Markup</span></li>
+                        <li>CSS3 <span class="tech-badge">Styling</span></li>
+                        <li>JavaScript <span class="tech-badge">ES6</span></li>
+                        <li>Bootstrap 5 <span class="tech-badge">Framework</span></li>
+                        <li>Chart.js <span class="tech-badge">Charts</span></li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>Backend</h3>
+                    <ul class="tech-list">
+                        <li>PHP <span class="tech-badge">Core</span></li>
+                        <li>MySQLi <span class="tech-badge">Driver</span></li>
+                        <li>PDO <span class="tech-badge">Prepared</span></li>
+                        <li>Session <span class="tech-badge">Auth</span></li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>Database</h3>
+                    <ul class="tech-list">
+                        <li>MySQL <span class="tech-badge">RDBMS</span></li>
+                        <li>phpMyAdmin <span class="tech-badge">Mgmt</span></li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>Security</h3>
+                    <ul class="tech-list">
+                        <li>bcrypt <span class="tech-badge">Hashing</span></li>
+                        <li>Prepared Stmts <span class="tech-badge">SQL Inj</span></li>
+                        <li>XSS Filter <span class="tech-badge">Secure</span></li>
+                        <li>CSRF Tokens <span class="tech-badge">Protect</span></li>
+                        <li>RBAC <span class="tech-badge">Roles</span></li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>DB Features</h3>
+                    <ul class="tech-list">
+                        <li>Transactions <span class="tech-badge">ACID</span></li>
+                        <li>SELECT FOR UPDATE <span class="tech-badge">Concurrency</span></li>
+                        <li>JOIN Queries <span class="tech-badge">Relations</span></li>
+                        <li>Foreign Keys <span class="tech-badge">Integrity</span></li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>Tools & Hosting</h3>
+                    <ul class="tech-list">
+                        <li>XAMPP <span class="tech-badge">Local</span></li>
+                        <li>VS Code <span class="tech-badge">IDE</span></li>
+                        <li>Git/GitHub <span class="tech-badge">Version</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN CONTAINER -->
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <div class="login-logo-icon">P</div>
+                    <div class="login-logo-text">Payroll<span>System</span></div>
+                </div>
+                <div class="login-tagline">Secure Payroll Management System</div>
+            </div>
+            <div class="login-box">
+                <div class="login-title">LOGIN TO YOUR ACCOUNT</div>
+                <input type="text" placeholder="Username" class="wf-input" style="margin-bottom:12px;">
+                <input type="password" placeholder="Password" class="wf-input" style="margin-bottom:16px;">
+                <button class="wf-button" style="width:100%;">Login</button>
+                <div style="font-size:10px; color:#555555; text-align:center; margin-top:12px;">Password hashed using bcrypt</div>
+            </div>
+        </div>
+
+        <div class="modules-grid">
+            
+            <!-- MODULE 1: Dashboard -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <h2>Module 1: Dashboard Module</h2>
+                        <div class="member">Member 1 | Purpose: Summary and Analytics</div>
+                    </div>
+                </div>
+                <div class="wireframe">
+                    <div class="top-nav">
+                        <div class="nav-container">
+                            <div class="nav-brand">
+                                <div class="brand-icon">P</div>
+                                <div class="brand-name">Payroll<span>System</span></div>
+                            </div>
+                            <div class="nav-menu">
+                                <div class="nav-item active">Dashboard</div>
+                                <div class="nav-item">Employees</div>
+                                <div class="nav-item">Payroll</div>
+                                <div class="nav-item">History</div>
+                                <div class="nav-item">Audit</div>
+                            </div>
+                            <div class="nav-user-section">
+                                <div class="user-info">
+                                    <div class="user-name">Girly</div>
+                                    <div class="user-role">Administrator</div>
+                                </div>
+                                <div class="user-avatar">G</div>
+                                <div class="logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-content">
+                        <div class="wf-cards">
+                            <div class="wf-card"><div class="number">42</div>Total Employees</div>
+                            <div class="wf-card"><div class="number">12</div>Payroll Records</div>
+                            <div class="wf-card"><div class="number">₱45,200</div>Total Paid</div>
+                            <div class="wf-card"><div class="number">Jan 2026</div>Last Payroll</div>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-title">Monthly Payroll Summary (PHP)</div>
+                            <div class="chart-bars">
+                                <div style="text-align:center;">
+                                    <div class="bar" style="height:60px;"></div>
+                                    <div style="font-size:11px; margin-top:8px; color:#888;">Jan: ₱32K</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div class="bar" style="height:45px;"></div>
+                                    <div style="font-size:11px; margin-top:8px; color:#888;">Feb: ₱28K</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div class="bar" style="height:75px;"></div>
+                                    <div style="font-size:11px; margin-top:8px; color:#888;">Mar: ₱45K</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div class="bar" style="height:50px;"></div>
+                                    <div style="font-size:11px; margin-top:8px; color:#888;">Apr: ₱38K</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="wf-table">
+                                <thead>
+                                    <tr><th>Employee</th><th>Month</th><th>Net Pay</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>John Santos</td><td>Jan 2026</td><td class="currency">₱32,500</td><td>Paid</td></tr>
+                                    <tr><td>Maria Reyes</td><td>Jan 2026</td><td class="currency">₱28,750</td><td>Paid</td></tr>
+                                    <tr><td>Jose Cruz</td><td>Jan 2026</td><td class="currency">₱45,200</td><td>Paid</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 2: Employee Management -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <h2>Module 2: Employee Management Module</h2>
+                        <div class="member">Member 2 | Purpose: CRUD Operations</div>
+                    </div>
+                </div>
+                <div class="wireframe">
+                    <div class="top-nav">
+                        <div class="nav-container">
+                            <div class="nav-brand">
+                                <div class="brand-icon">P</div>
+                                <div class="brand-name">Payroll<span>System</span></div>
+                            </div>
+                            <div class="nav-menu">
+                                <div class="nav-item">Dashboard</div>
+                                <div class="nav-item active">Employees</div>
+                                <div class="nav-item">Payroll</div>
+                                <div class="nav-item">History</div>
+                                <div class="nav-item">Audit</div>
+                            </div>
+                            <div class="nav-user-section">
+                                <div class="user-info">
+                                    <div class="user-name">Girly</div>
+                                    <div class="user-role">Administrator</div>
+                                </div>
+                                <div class="user-avatar">G</div>
+                                <div class="logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-content">
+                        <div class="filter-bar">
+                            <button class="wf-button">+ Add New Employee</button>
+                            <input type="text" placeholder="Search employee..." class="wf-input" style="width:200px;">
+                            <select class="wf-input" style="width:140px;">
+                                <option>All Departments</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="wf-table">
+                                <thead>
+                                    <tr><th>ID</th><th>Name</th><th>Department</th><th>Monthly Salary</th><th>Status</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>101</td><td>John Santos</td><td>IT</td><td class="currency">₱35,000</td><td>Active</td><td>Edit | Delete</td></tr>
+                                    <tr><td>102</td><td>Maria Reyes</td><td>HR</td><td class="currency">₱30,000</td><td>Active</td><td>Edit | Delete</td></tr>
+                                    <tr><td>103</td><td>Jose Cruz</td><td>Finance</td><td class="currency">₱48,000</td><td>Inactive</td><td>Edit | Delete</td></tr>
+                                    <tr><td>104</td><td>Ana Mendoza</td><td>IT</td><td class="currency">₱28,500</td><td>Active</td><td>Edit | Delete</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="wf-modal">
+                            <div style="font-weight:bold; margin-bottom:12px; color:#4caf50;">Add / Edit Employee</div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                                <div><label class="wf-label">Name:</label><input type="text" class="wf-input" value="John Santos"></div>
+                                <div><label class="wf-label">Department:</label><select class="wf-input"><option>IT</option><option>HR</option><option>Finance</option></select></div>
+                                <div><label class="wf-label">Monthly Salary:</label><input type="text" class="wf-input" value="35000"></div>
+                                <div><label class="wf-label">Status:</label><select class="wf-input"><option>Active</option><option>Inactive</option></select></div>
+                            </div>
+                            <div style="margin-top:16px;">
+                                <button class="wf-button">Save</button>
+                                <button class="wf-button wf-button-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 3: Payroll Processing -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <h2>Module 3: Payroll Processing Module</h2>
+                        <div class="member">Member 3 | Purpose: Salary Calculation + Transactions</div>
+                    </div>
+                </div>
+                <div class="wireframe">
+                    <div class="top-nav">
+                        <div class="nav-container">
+                            <div class="nav-brand">
+                                <div class="brand-icon">P</div>
+                                <div class="brand-name">Payroll<span>System</span></div>
+                            </div>
+                            <div class="nav-menu">
+                                <div class="nav-item">Dashboard</div>
+                                <div class="nav-item">Employees</div>
+                                <div class="nav-item active">Payroll</div>
+                                <div class="nav-item">History</div>
+                                <div class="nav-item">Audit</div>
+                            </div>
+                            <div class="nav-user-section">
+                                <div class="user-info">
+                                    <div class="user-name">Girly</div>
+                                    <div class="user-role">Administrator</div>
+                                </div>
+                                <div class="user-avatar">G</div>
+                                <div class="logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-content">
+                        <div class="warning-box">
+                            Uses BEGIN / COMMIT / ROLLBACK | Prevents duplicate processing
+                        </div>
+                        <div class="filter-bar">
+                            <select class="wf-input" style="width:120px;"><option>January</option><option>February</option></select>
+                            <select class="wf-input" style="width:100px;"><option>2026</option><option>2025</option></select>
+                            <button class="wf-button">Load Employees</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="wf-table">
+                                <thead>
+                                    <tr><th>Employee</th><th>Basic Salary</th><th>Deductions</th><th>Allowances</th><th>Net Pay</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>John Santos</td><td class="currency">₱35,000</td><td><input value="2,500" class="wf-input" style="width:80px;"></td><td><input value="1,500" class="wf-input" style="width:80px;"></td><td class="currency">₱34,000</td></tr>
+                                    <tr><td>Maria Reyes</td><td class="currency">₱30,000</td><td><input value="2,200" class="wf-input" style="width:80px;"></td><td><input value="1,000" class="wf-input" style="width:80px;"></td><td class="currency">₱28,800</td></tr>
+                                    <tr><td>Jose Cruz</td><td class="currency">₱48,000</td><td><input value="3,500" class="wf-input" style="width:80px;"></td><td><input value="2,000" class="wf-input" style="width:80px;"></td><td class="currency">₱46,500</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="text-align:center; margin-top:16px;">
+                            <button class="wf-button" style="background:#059669;">Confirm</button>
+                            <button class="wf-button wf-button-secondary">Cancel</button>
+                        </div>
+                        <div class="total-box">
+                            Total Payroll for January: ₱109,300
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 4: Payroll History -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <h2>Module 4: Payroll History Module</h2>
+                        <div class="member">Member 4 | Purpose: View, Filter and Export</div>
+                    </div>
+                </div>
+                <div class="wireframe">
+                    <div class="top-nav">
+                        <div class="nav-container">
+                            <div class="nav-brand">
+                                <div class="brand-icon">P</div>
+                                <div class="brand-name">Payroll<span>System</span></div>
+                            </div>
+                            <div class="nav-menu">
+                                <div class="nav-item">Dashboard</div>
+                                <div class="nav-item">Employees</div>
+                                <div class="nav-item">Payroll</div>
+                                <div class="nav-item active">History</div>
+                                <div class="nav-item">Audit</div>
+                            </div>
+                            <div class="nav-user-section">
+                                <div class="user-info">
+                                    <div class="user-name">Girly</div>
+                                    <div class="user-role">Administrator</div>
+                                </div>
+                                <div class="user-avatar">G</div>
+                                <div class="logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-content">
+                        <div class="filter-bar">
+                            <select class="wf-input"><option>All Departments</option><option>IT</option><option>HR</option></select>
+                            <select class="wf-input"><option>January</option><option>February</option></select>
+                            <select class="wf-input"><option>2026</option><option>2025</option></select>
+                            <button class="wf-button">Apply Filter</button>
+                            <button class="wf-button wf-button-secondary">Export CSV</button>
+                            <button class="wf-button wf-button-secondary">Print</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="wf-table">
+                                <thead>
+                                    <tr><th>Employee</th><th>Month</th><th>Year</th><th>Basic Salary</th><th>Deductions</th><th>Net Pay</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>John Santos</th><td>January</th><td>2026</th><td class="currency">₱35,000</th><td class="currency">₱2,500</th><td class="currency">₱32,500</th></tr>
+                                    <tr><td>Maria Reyes</th><td>January</th><td>2026</th><td class="currency">₱30,000</th><td class="currency">₱2,200</th><td class="currency">₱27,800</th></tr>
+                                    <tr><td>John Santos</th><td>December</th><td>2025</th><td class="currency">₱35,000</th><td class="currency">₱2,500</th><td class="currency">₱32,500</th></tr>
+                                    <tr><td>Ana Mendoza</th><td>January</th><td>2026</th><td class="currency">₱28,500</th><td class="currency">₱2,000</th><td class="currency">₱26,500</th></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="total-box">
+                            <strong>Total Paid for Selected Period (January 2026):</strong> ₱86,800
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 5: User Access and Audit Trail -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <h2>Module 5: User Access and Audit Trail Module</h2>
+                        <div class="member">Member 5 | Purpose: Auth + RBAC + Logs</div>
+                    </div>
+                </div>
+                <div class="wireframe">
+                    <div class="top-nav">
+                        <div class="nav-container">
+                            <div class="nav-brand">
+                                <div class="brand-icon">P</div>
+                                <div class="brand-name">Payroll<span>System</span></div>
+                            </div>
+                            <div class="nav-menu">
+                                <div class="nav-item">Dashboard</div>
+                                <div class="nav-item">Employees</div>
+                                <div class="nav-item">Payroll</div>
+                                <div class="nav-item">History</div>
+                                <div class="nav-item active">Audit</div>
+                            </div>
+                            <div class="nav-user-section">
+                                <div class="user-info">
+                                    <div class="user-name">Girly</div>
+                                    <div class="user-role">Administrator</div>
+                                </div>
+                                <div class="user-avatar">G</div>
+                                <div class="logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-content">
+                        <div class="filter-bar">
+                            <button class="wf-button">+ Add New User</button>
+                            <select class="wf-input" style="width:160px;">
+                                <option>Role: Administrator</option>
+                                <option>Role: HR Staff</option>
+                                <option>Role: Finance Staff</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrapper" style="margin-bottom:20px;">
+                            <table class="wf-table">
+                                <thead>
+                                    <tr><th>Username</th><th>Full Name</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>admin</th><td>Admin User</th><td>Administrator</th><td>Active</th><td>Edit</th></tr>
+                                    <tr><td>hr_santos</th><td>John Santos</th><td>HR Staff</th><td>Active</th><td>Edit</th></tr>
+                                    <tr><td>finance_cruz</th><td>Jose Cruz</th><td>Finance Staff</th><td>Active</th><td>Edit</th></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="font-weight:bold; margin:16px 0 12px; color:#4caf50;">Audit Logs</div>
+                        <div class="table-wrapper">
+                            <table class="wf-table">
+                                <thead>
+                                    <tr><th>Timestamp</th><th>User</th><th>Action</th><th>Module</th><th>Details</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td style="color:#cccccc;">2026-02-01 10:30:45</th><td>admin</th><td>PROCESS</th><td>Payroll</th><td>January 2026 - ₱109,300</th></tr>
+                                    <tr><td style="color:#cccccc;">2026-02-01 09:15:22</th><td>hr_santos</th><td>LOGIN</th><td>Auth</th><td>Success from 192.12123</th></tr>
+                                    <tr><td style="color:#cccccc;">2026-01-31 14:20:10</th><td>admin</th><td>DELETE</th><td>Employee</th><td>Removed employee ID 105</th></tr>
+                                    <tr><td style="color:#cccccc;">2026-01-31 11:05:33</th><td>finance_cruz</th><td>VIEW</th><td>Payroll History</th><td>Exported December 2025 report</th></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
